@@ -12,8 +12,11 @@ Design, construct and operate as one production system: three loops, two release
 | Path | What it is |
 |---|---|
 | `standard/production-system.schema.json` | The shape of the standard: loops, releases, steps and gates, the step contract, design rules, metrics, crosswalk rows, gaps and roles. |
+| `standard/gate-record.schema.json` | The record a step emits when its gate is decided: what crossed, the requirement, each check, who decided, the parties and when. |
+| `standard/request.schema.json` | A request one party raises to another across a gate; the gate record that resolves it answers it. |
 | `editions/1.0/production-system.json` | Edition 1.0 (October 2026): the standard as its first edition states it. |
 | `examples/manifest.json` | Every example and edition record, and the schema each validates with. |
+| `tests/invalid/` | One wrong instance per field the gate must refuse, with the keyword each fails on. |
 | `scripts/` | The gate (`npm run check`), the served-site build (`npm run site`) and the served check (`npm run served`). |
 
 ## The production system, in one paragraph

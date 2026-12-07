@@ -1,0 +1,40 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/gate-record.schema.json",
+  "$id": "https://example.org/project-0001/gate/ifc-0009",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "issue-for-construction",
+  "crosses": [
+    {
+      "ref": "https://example.org/project-0001/model/mep-l2-rev-c.ifc",
+      "digest": "dba679b8edb6d33efc00faa5842db9015f495d651037d79e3a18245dd554993b"
+    }
+  ],
+  "requirement": {
+    "ref": "https://example.org/project-0001/requirement/owner-eir.ids",
+    "digest": "7db68ff0f8e36921fb741ec375dddc3540d26b6fe73d21b7f845c6193cffae81",
+    "standard": {
+      "name": "IDS",
+      "body": "buildingSMART International",
+      "version": "1.0"
+    }
+  },
+  "checks": [
+    {
+      "rule": "the model clash set at the crossing is empty",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/model/mep-l2-rev-c.ifc"
+      ]
+    }
+  ],
+  "result": "pass",
+  "heldBy": {
+    "role": "design-lead",
+    "party": "https://example.org/party/design-lead",
+    "decidedBy": "holder"
+  },
+  "from": "https://example.org/party/design-lead",
+  "to": "https://example.org/party/general-contractor",
+  "at": "2027-02-10T09:00:00-06:00",
+  "previous": 7
+}

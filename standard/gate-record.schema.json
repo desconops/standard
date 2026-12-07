@@ -1,0 +1,263 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.desconops.org/standard/gate-record.schema.json",
+  "version": "0.2.0",
+  "title": "DesConOps gate record",
+  "description": "The record a step emits when its gate is decided: the one contract made a record. A keyed input crosses (what crosses, each by its identifier and the SHA-256 of its bytes), it is checked against a published requirement named by the standard that publishes it, the gate is decided by its holder or by the rule its terms state, and the record carries its provenance. Every gate emits this record; the two releases are the gate records of the steps that carry a releaseRef in the edition: issue for construction, where the model, its requirements and its product keys cross together before anything is fabricated or poured, and handover, where the asset record crosses as data, checked against the requirement from step 1, before the operator inherits the building (the edition's gap shared-release-gate). A record is never edited: a correction is a new record that names the one it supersedes, and a later version crossing the same gate names the one before it. The measures count these records at the gate. Handoffs: a pass whose from and to are different parties is one verified handoff. Response: from a request's raisedAt to the at of the record that resolves it. Change: from the record that carries a design decision in changeRefs to the passing record that carries it after inspection. Rework: one loop from a failed check to the next pass, before the pass, or after it where reworkOf names the earlier pass. Durations are the difference of two instants; their unit is applied when they are reported, never stored. The record states what was decided, never how a party computed, scored or priced it; money is not in it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "$id",
+    "editionRef",
+    "stepRef",
+    "crosses",
+    "requirement",
+    "checks",
+    "result",
+    "heldBy",
+    "from",
+    "to",
+    "at"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://schemas.desconops.org/standard/gate-record.schema.json"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri",
+      "description": "The record's own identifier, issued by the party that holds the gate."
+    },
+    "editionRef": {
+      "type": "string",
+      "format": "uri",
+      "description": "The edition record whose steps the record is decided under, for example https://schemas.desconops.org/editions/1.1/production-system.json."
+    },
+    "stepRef": {
+      "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/slug",
+      "description": "The step whose gate this is, a stepId of the edition. A release is the step that carries releaseRef there."
+    },
+    "crosses": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What crossed the gate, each by its identifier and the SHA-256 of the bytes checked: at issue for construction the model, its requirements and its product keys together; at handover the asset record.",
+      "items": {
+        "$ref": "#/definitions/keyed"
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "digest",
+        "standard"
+      ],
+      "description": "The published requirement the input was checked against.",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "$ref": "#/definitions/sha256"
+        },
+        "standard": {
+          "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/implementingStandard"
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Each rule of the requirement, its result and the evidence it read.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rule",
+          "result",
+          "evidence"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The rule as the requirement identifies it."
+          },
+          "result": {
+            "$ref": "#/definitions/result"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "The records the rule read. An implementer's own check records may be cited here: the gate record is the decision, its checks the evidence under it."
+          }
+        }
+      }
+    },
+    "result": {
+      "$ref": "#/definitions/result",
+      "description": "pass when every check passed."
+    },
+    "heldBy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "party",
+        "decidedBy"
+      ],
+      "description": "Who holds the gate, with the authority the edition gives that role, and whether the holder decided it or the rule its terms state decided it without a holder's act.",
+      "properties": {
+        "role": {
+          "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/gateHolder"
+        },
+        "party": {
+          "type": "string",
+          "format": "uri"
+        },
+        "decidedBy": {
+          "type": "string",
+          "enum": [
+            "holder",
+            "rule"
+          ],
+          "description": "holder: the holder decided the gate. rule: the terms the gate is held under decided it when every check passed, with no act by the holder."
+        }
+      }
+    },
+    "from": {
+      "type": "string",
+      "format": "uri",
+      "description": "The party whose work crossed."
+    },
+    "to": {
+      "type": "string",
+      "format": "uri",
+      "description": "The party it crossed to. A handoff crosses an interface when from and to differ."
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the gate was decided (RFC 3339, with offset)."
+    },
+    "changeRefs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "The design decisions this crossing carries; design change to verified install runs from each to the verified install that carries it."
+    },
+    "reworkOf": {
+      "type": "string",
+      "format": "uri",
+      "description": "The earlier gate record whose work this reworks. That record stays valid; the rework is a new action."
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "The requests this crossing carries from from to to, each by its identifier (a request record, standard/request.schema.json)."
+    },
+    "resolves": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "The requests this crossing answers. Response runs from each request's raisedAt to this record's at."
+    },
+    "planRef": {
+      "$ref": "#/definitions/keyed",
+      "description": "The plan version the crossing work was done to, by its identifier and the SHA-256 of its bytes. A changed plan is a new version, never an edit."
+    },
+    "cause": {
+      "type": "string",
+      "enum": [
+        "not-measurable-at-gate",
+        "out-of-tolerance"
+      ],
+      "description": "Why work that passed is reworked, with reworkOf: the requirement could not be measured at the earlier gate, or the work later fell out of tolerance. A rule absent from the checks of the record reworkOf names is a missing inspection; it is read from the records and given no value here."
+    },
+    "supersedes": {
+      "type": "string",
+      "format": "uri",
+      "description": "The gate record this one corrects. The corrected record stays as it is."
+    },
+    "previous": {
+      "type": "string",
+      "format": "uri",
+      "description": "The earlier record at the same step for the same subject: the version that crossed this gate before this one. It is not reworkOf, which names work redone."
+    }
+  },
+  "definitions": {
+    "keyed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ref",
+        "digest"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string",
+          "format": "uri"
+        },
+        "digest": {
+          "$ref": "#/definitions/sha256"
+        }
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "result": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "pass"
+          }
+        },
+        "required": [
+          "result"
+        ]
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "items": {
+              "properties": {
+                "result": {
+                  "const": "pass"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "dependencies": {
+    "cause": [
+      "reworkOf"
+    ]
+  }
+}

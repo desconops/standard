@@ -8,7 +8,7 @@ export const BASE = 'https://schemas.desconops.org/';
 export const DRAFT7 = 'http://json-schema.org/draft-07/schema#';
 
 // Never a schema of the standard: tooling, fixtures, the edition records (served, but instances), build output.
-export const NOT_SCHEMAS = new Set(['.git', '.github', 'node_modules', 'examples', 'editions', 'scripts', '_site']);
+export const NOT_SCHEMAS = new Set(['.git', '.github', 'node_modules', 'examples', 'editions', 'scripts', 'tests', '_site']);
 
 /** Every *.schema.json in the standard, as sorted posix paths relative to the repo root. */
 export function schemaFiles(dir = ROOT) {

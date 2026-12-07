@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.desconops.org/standard/lesson.schema.json",
+  "version": "0.1.0",
+  "title": "DesConOps lesson",
+  "description": "What a building learns in use, kept so the next design starts from it (step 12, learn; the operate-to-design loop). A lesson names the evidence it was learned from and states a rule the next requirement is tested against, written as an IDS (Information Delivery Specification) rule and held at the owner's gate. A lesson is never edited: one that is corrected or withdrawn is a new lesson naming the one it supersedes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "$id",
+    "editionRef",
+    "stepRef",
+    "learnedAt",
+    "heldBy",
+    "learnedFrom",
+    "statement",
+    "rule"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://schemas.desconops.org/standard/lesson.schema.json"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri",
+      "description": "The lesson's own identifier, issued by the party that holds it."
+    },
+    "editionRef": {
+      "type": "string",
+      "format": "uri",
+      "description": "The edition record whose steps the lesson is learned under."
+    },
+    "stepRef": {
+      "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/slug",
+      "description": "The step the lesson is learned at, a stepId of the edition; learn in edition 1.2."
+    },
+    "learnedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the lesson was recorded (RFC 3339, with offset)."
+    },
+    "heldBy": {
+      "type": "string",
+      "format": "uri",
+      "description": "The party that holds the gate the lesson is kept at: the owner."
+    },
+    "learnedFrom": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://schemas.desconops.org/standard/gate-record.schema.json#/definitions/keyed"
+      },
+      "description": "The records the lesson was learned from, each by its identifier and the SHA-256 of its bytes: gate records, checks or measured results in use."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What was learned, in the holding party's words."
+    },
+    "rule": {
+      "$ref": "https://schemas.desconops.org/standard/gate-record.schema.json#/definitions/keyed",
+      "description": "The IDS rule the next requirement is tested against, by its identifier and the SHA-256 of its bytes."
+    },
+    "appliesTo": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/slug"
+      },
+      "description": "The steps whose gates test against the rule; requirement by default."
+    },
+    "supersedes": {
+      "type": "string",
+      "format": "uri",
+      "description": "The lesson this one corrects or withdraws."
+    }
+  }
+}

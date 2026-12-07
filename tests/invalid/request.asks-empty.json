@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/request.schema.json",
+  "$id": "https://example.org/project-0001/request/rfi-0012",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "coordinate",
+  "raisedBy": "https://example.org/party/general-contractor",
+  "raisedTo": "https://example.org/party/design-lead",
+  "raisedAt": "2027-02-03T09:15:00-06:00",
+  "kind": "information",
+  "asks": "",
+  "about": [
+    {
+      "ref": "https://example.org/project-0001/model/mep-l2-rev-b.ifc",
+      "digest": "3c1f8a0e5b7d2a9c4e6f1b3d5a7c9e0f2b4d6a8c0e2f4b6d8a0c2e4f6b8d0a2c"
+    }
+  ]
+}

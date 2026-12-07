@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/gate-record.schema.json",
+  "$id": "https://example.org/project-0001/gate/ifc-0007",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "issue-for-construction",
+  "crosses": [
+    {
+      "ref": "https://example.org/project-0001/model/mep-l2-rev-c.ifc",
+      "digest": "dba679b8edb6d33efc00faa5842db9015f495d651037d79e3a18245dd554993b"
+    },
+    {
+      "ref": "https://example.org/project-0001/requirement/owner-eir.ids",
+      "digest": "7db68ff0f8e36921fb741ec375dddc3540d26b6fe73d21b7f845c6193cffae81"
+    },
+    {
+      "ref": "https://example.org/project-0001/product-keys/l2-supports.json",
+      "digest": "7f545677b5052e035a14125a14d20dde0fc53c9faa553aed1f3a3fb84ec4d8cd"
+    }
+  ],
+  "requirement": {
+    "ref": "https://example.org/project-0001/requirement/owner-eir.ids",
+    "digest": "7db68ff0f8e36921fb741ec375dddc3540d26b6fe73d21b7f845c6193cffae81",
+    "standard": {
+      "name": "IDS",
+      "body": "buildingSMART International",
+      "version": "1.0"
+    }
+  },
+  "checks": [
+    {
+      "rule": "every support carries its product class",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/model/mep-l2-rev-c.ifc"
+      ]
+    },
+    {
+      "rule": "every product class resolves to a product key",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/product-keys/l2-supports.json"
+      ]
+    }
+  ],
+  "result": "pass",
+  "heldBy": {
+    "role": "engineer-of-record",
+    "party": "https://example.org/party/structural-eor",
+    "decidedBy": "holder"
+  },
+  "from": "https://example.org/party/mep-design",
+  "to": "https://example.org/party/mep-subcontractor",
+  "at": "2026-11-02T15:30:00-06:00",
+  "changeRefs": [
+    "https://example.org/project-0001/decision/move-trapeze-to-l2"
+  ]
+}

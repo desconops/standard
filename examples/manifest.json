@@ -8,6 +8,62 @@
     {
       "example": "editions/1.1/production-system.json",
       "schema": "standard/production-system.schema.json"
+    },
+    {
+      "example": "editions/1.2/production-system.json",
+      "schema": "standard/production-system.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.issue-for-construction.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.handover.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.request-raised.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.request-resolved.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.plan.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.rework-after-pass.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.correction.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.reverified.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/gate-record/example.decided-by-rule.json",
+      "schema": "standard/gate-record.schema.json"
+    },
+    {
+      "example": "examples/request/example.rfi.json",
+      "schema": "standard/request.schema.json"
+    },
+    {
+      "example": "examples/request/example.proposal.json",
+      "schema": "standard/request.schema.json"
+    },
+    {
+      "example": "examples/lesson/example.requirement-rule.json",
+      "schema": "standard/lesson.schema.json"
+    },
+    {
+      "example": "examples/lesson/example.superseded.json",
+      "schema": "standard/lesson.schema.json"
     }
   ]
 }
