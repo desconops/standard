@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/gate-record.schema.json",
+  "$id": "https://example.org/project-0001/gate/handover-0001",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "handover",
+  "crosses": [
+    {
+      "ref": "https://example.org/project-0001/asset-record/handover.cobie.json",
+      "digest": "aa4bd97ff99d3185d91c55e5c5d366cda761d6ff4bd402e66d58512569ae9a35"
+    }
+  ],
+  "requirement": {
+    "ref": "https://example.org/project-0001/requirement/owner-eir.ids",
+    "digest": "7db68ff0f8e36921fb741ec375dddc3540d26b6fe73d21b7f845c6193cffae81",
+    "standard": {
+      "name": "IDS",
+      "body": "buildingSMART International",
+      "version": "1.0"
+    }
+  },
+  "checks": [
+    {
+      "rule": "every space carries its asset register entry",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/asset-record/handover.cobie.json"
+      ]
+    },
+    {
+      "rule": "every maintainable asset names its warranty and its manufacturer",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/asset-record/handover.cobie.json"
+      ]
+    }
+  ],
+  "result": "pass",
+  "heldBy": {
+    "role": "owner",
+    "party": "https://example.org/party/owner"
+  },
+  "from": "https://example.org/party/general-contractor",
+  "to": "https://example.org/party/operator",
+  "at": "2027-06-30T16:00:00-05:00"
+}

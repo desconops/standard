@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/request.schema.json",
+  "$id": "https://example.org/project-0001/request/rfi-0012",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "coordinate",
+  "raisedBy": "https://example.org/party/general-contractor",
+  "raisedTo": "https://example.org/party/design-lead",
+  "raisedAt": "2027-02-03T09:15:00-06:00",
+  "kind": "information",
+  "asks": "Confirm the sleeve size where the level 2 supply main crosses grid line C.",
+  "about": [
+    {
+      "ref": "https://example.org/project-0001/model/mep-l2-rev-b.ifc",
+      "digest": "short"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://schemas.desconops.org/standard/request.schema.json",
+  "version": "0.2.0",
+  "title": "DesConOps request",
+  "description": "Something one party asks of another that crosses a gate: information, or a proposal for a change. A request is raised at an instant, carried by the gate record of the crossing that takes it from one party to the other (requests), and answered by the gate record of the crossing that resolves it (resolves); Response runs from raisedAt to that record's at. A request is never edited: one that is withdrawn or replaced is a new request naming the one it supersedes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "$id",
+    "editionRef",
+    "stepRef",
+    "raisedBy",
+    "raisedTo",
+    "raisedAt",
+    "kind",
+    "asks"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "https://schemas.desconops.org/standard/request.schema.json"
+    },
+    "$id": {
+      "type": "string",
+      "format": "uri",
+      "description": "The request's own identifier, issued by the party that raises it."
+    },
+    "editionRef": {
+      "type": "string",
+      "format": "uri",
+      "description": "The edition record whose steps the request is raised under."
+    },
+    "stepRef": {
+      "$ref": "https://schemas.desconops.org/standard/production-system.schema.json#/definitions/slug",
+      "description": "The step whose gate the request crosses, a stepId of the edition."
+    },
+    "raisedBy": {
+      "type": "string",
+      "format": "uri",
+      "description": "The party that raises the request."
+    },
+    "raisedTo": {
+      "type": "string",
+      "format": "uri",
+      "description": "The party the request is raised to."
+    },
+    "raisedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the request was raised (RFC 3339, with offset)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "information",
+        "proposal"
+      ],
+      "description": "information: a request for information, answered by what the receiving party states (the industry's request for information form). proposal: a request for a proposed change, answered by a proposal of its cost and time (the industry's proposal request form)."
+    },
+    "asks": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What is asked, in the raising party's words."
+    },
+    "about": {
+      "type": "array",
+      "items": {
+        "$ref": "https://schemas.desconops.org/standard/gate-record.schema.json#/definitions/keyed"
+      },
+      "description": "The records the request is about, each by its identifier and the SHA-256 of its bytes."
+    },
+    "supersedes": {
+      "type": "string",
+      "format": "uri",
+      "description": "The request this one withdraws or replaces."
+    }
+  }
+}

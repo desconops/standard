@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/lesson.schema.json",
+  "editionRef": "https://schemas.desconops.org/editions/1.2/production-system.json",
+  "stepRef": "learn",
+  "heldBy": "https://example.org/party/owner",
+  "$id": "https://example.org/project-0001/lesson/0002",
+  "learnedAt": "2028-05-11T09:30:00-05:00",
+  "learnedFrom": [
+    {
+      "ref": "https://example.org/project-0001/gate-record/verify-0412",
+      "digest": "2b4d6f8a0c2e4b6d8f0a2c4e6b8d0f2a4c6e8b0d2f4a6c8e0b2d4f6a8c0e2b4d"
+    }
+  ],
+  "statement": "The glazing rule's range was too tight for the measured climate year; corrected range.",
+  "rule": {
+    "ref": "https://example.org/project-0001/ids/west-glazing-solar-gain-v2.ids",
+    "digest": "9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7c9e1b"
+  },
+  "supersedes": "https://example.org/project-0001/lesson/0001"
+}

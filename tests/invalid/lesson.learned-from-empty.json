@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/lesson.schema.json",
+  "editionRef": "https://schemas.desconops.org/editions/1.2/production-system.json",
+  "stepRef": "learn",
+  "heldBy": "https://example.org/party/owner",
+  "$id": "https://example.org/project-0001/lesson/0001",
+  "learnedAt": "2028-04-02T10:00:00-05:00",
+  "learnedFrom": [],
+  "statement": "Zone 3 ran above its temperature range in the first quarter in use; the glazing on the west face carried more solar gain than the design assumed.",
+  "rule": {
+    "ref": "https://example.org/project-0001/ids/west-glazing-solar-gain.ids",
+    "digest": "7c9e1a3b5d7f9b1d3f5a7c9e1b3d5f7a9c1e3b5d7f9a1c3e5b7d9f1a3c5e7b9d"
+  },
+  "appliesTo": [
+    "requirement"
+  ]
+}

@@ -1,6 +1,7 @@
 // The gate every change to the standard passes, in CI and before a release:
 // canonical formatting, $id equals the served URL, closure (no $ref leaves schemas.desconops.org),
-// every schema compiles under draft-07, every example and edition record validates, public text
+// every schema compiles under draft-07, every example and edition record validates, every seeded
+// invalid instance fails on its named keyword, public text
 // names only the standard and the published standards it maps, and no published version changes.
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
@@ -70,7 +71,7 @@ for (const rel of files) {
 // 4. Examples and edition records: each is listed in examples/manifest.json against the schema it shows, and validates.
 const manifest = load('examples/manifest.json').examples;
 const exampleFiles = (dir) =>
-  readdirSync(dir).flatMap((n) => {
+  !existsSync(dir) ? [] : readdirSync(dir).flatMap((n) => {
     const full = join(dir, n);
     return statSync(full).isDirectory() ? exampleFiles(full) : n.endsWith('.json') && n !== 'manifest.json' ? [relative(ROOT, full).split(sep).join('/')] : [];
   });
@@ -87,6 +88,19 @@ for (const { example, schema } of manifest) {
   if (example.startsWith('editions/') && instance.$id !== idOf(example)) fail(example, `$id must be ${idOf(example)}`);
   const v = ajv.getSchema(idOf(schema));
   if (v && !v(instance)) fail(example, `fails ${schema}: ${ajv.errorsText(v.errors)}`);
+}
+
+// 4b. Seeded invalid instances: each listed in tests/invalid/manifest.json fails its schema, on the keyword named.
+const invalid = existsSync(join(ROOT, 'tests/invalid/manifest.json')) ? load('tests/invalid/manifest.json').invalid : [];
+const listedInvalid = new Set(invalid.map((e) => e.instance));
+for (const f of exampleFiles(join(ROOT, 'tests/invalid'))) if (!listedInvalid.has(f)) fail(f, 'not listed in tests/invalid/manifest.json');
+for (const { instance, schema, keyword } of invalid) {
+  if (!existsSync(join(ROOT, instance))) { fail(instance, 'listed in the invalid manifest but missing'); continue; }
+  if (!schemas[schema]) { fail(instance, `invalid manifest names no schema ${schema}`); continue; }
+  if (uncompiled.has(schema)) continue;
+  const v = ajv.getSchema(idOf(schema));
+  if (v(load(instance))) fail(instance, `passes ${schema}; it must fail on ${keyword}`);
+  else if (!v.errors.some((e) => e.keyword === keyword)) fail(instance, `fails ${schema} but not on ${keyword}: ${ajv.errorsText(v.errors)}`);
 }
 
 // 5. Public text names the standard and the published standards it maps, nothing internal to any steward.
@@ -125,9 +139,40 @@ try {
   fail('history', e.message);
 }
 
+// 7. Every reference inside an edition resolves: each stepRefs entry names a stepId of the same edition, each gapRef
+// a gapId, each loopRef a loopId and each releaseRef a releaseId. Seeded: an edition with one broken reference of
+// each kind must report all of them.
+function editionReferences(ed) {
+  const ids = (list, key) => new Set((ed[list] ?? []).map((x) => x[key]));
+  const steps = ids('steps', 'stepId'), gaps = ids('gaps', 'gapId'), loops = ids('loops', 'loopId'), releases = ids('releases', 'releaseId');
+  const out = [];
+  walk(ed, (node, path) => {
+    for (const r of Array.isArray(node.stepRefs) ? node.stepRefs : []) if (!steps.has(r)) out.push(`/${path.join('/')}/stepRefs names no step: ${r}`);
+    if (typeof node.gapRef === 'string' && !gaps.has(node.gapRef)) out.push(`/${path.join('/')}/gapRef names no gap: ${node.gapRef}`);
+    if (typeof node.loopRef === 'string' && !loops.has(node.loopRef)) out.push(`/${path.join('/')}/loopRef names no loop: ${node.loopRef}`);
+    if (typeof node.releaseRef === 'string' && !releases.has(node.releaseRef)) out.push(`/${path.join('/')}/releaseRef names no release: ${node.releaseRef}`);
+  });
+  return out;
+}
+let referenceCount = 0;
+for (const ed of editionFiles()) {
+  const found = editionReferences(load(ed));
+  referenceCount++;
+  for (const f of found) fail(ed, f);
+}
+{
+  const seeded = JSON.parse(JSON.stringify(load(editionFiles().at(-1))));
+  seeded.roles[0].stepRefs = ['no-such-step'];
+  seeded.crosswalk.find((r) => r.gapRef).gapRef = 'no-such-gap';
+  seeded.steps.find((s) => s.loopRef).loopRef = 'no-such-loop';
+  seeded.steps.find((s) => s.releaseRef).releaseRef = 'no-such-release';
+  const caught = editionReferences(seeded);
+  for (const kind of ['stepRefs', 'gapRef', 'loopRef', 'releaseRef']) if (!caught.some((c) => c.includes(kind))) fail('scripts/check.mjs', `the reference check missed a seeded broken ${kind}`);
+}
+
 if (problems.length) {
   console.error(problems.map((p) => `FAIL ${p}`).join('\n'));
   console.error(`\n${problems.length} problem(s) in ${files.length} schema(s)`);
   process.exit(1);
 }
-console.log(`PASS ${files.length} schema(s), ${manifest.length} example(s) and edition record(s), ${versionCount} published version(s)${history ? '' : ' (no release tag yet: working tree only)'}: canonical, closed under ${BASE}, compiled, public text clean, versions immutable`);
+console.log(`PASS ${files.length} schema(s), ${manifest.length} example(s) and edition record(s), ${invalid.length} seeded invalid instance(s) refused, ${versionCount} published version(s)${history ? '' : ' (no release tag yet: working tree only)'}: canonical, closed under ${BASE}, compiled, public text clean, versions immutable, references resolved in ${referenceCount} edition(s)`);

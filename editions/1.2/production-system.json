@@ -1,0 +1,707 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/production-system.schema.json",
+  "$id": "https://schemas.desconops.org/editions/1.2/production-system.json",
+  "standard": {
+    "name": "DesConOps",
+    "subtitle": "Design, construct and operate as one production system, and what ten verified handoffs a day would take",
+    "edition": {
+      "number": "1.2",
+      "date": "2026-12-07",
+      "changes": [
+        "Four canonical measures replace the four metrics: Handoffs, Response, Change and Rework. Response and Change are in hours; Rework is in loops, hours and cost. There is no change-failure rate.",
+        "Rate and Sequence are stated beside the measures as the model’s other two lanes: the rate card in force, and the adopted sequence with the paths still open.",
+        "Every unit is a UN/CEFACT Recommendation 20 code where one exists; a duration is two instants, and the unit is applied when it is reported.",
+        "Four roles join the six: trades and crews, manufacturers, suppliers and distributors, and funders and insurers. Every role names its IFC role.",
+        "Each crosswalk row says what goes into the handoff and what comes out of it.",
+        "Step 12 keeps what a building learns: the lesson record, a rule the next requirement is tested against.",
+        "The gate record (0.2.0) and the request record (0.2.0) are published with this edition."
+      ]
+    },
+    "publisher": "LuhTech Holdings",
+    "license": "Apache-2.0",
+    "paper": {
+      "title": "DesConOps: Design, construct and operate as one production system, and what ten verified changes a day would take. First edition, October 2026.",
+      "url": "https://luh.tech/papers/desconops/"
+    }
+  },
+  "loops": [
+    {
+      "loopId": "design",
+      "name": "Design",
+      "order": 1,
+      "description": "Model, test, coordinate, issue."
+    },
+    {
+      "loopId": "construct",
+      "name": "Construct",
+      "order": 2,
+      "description": "Plan, build, capture, verify."
+    },
+    {
+      "loopId": "operate",
+      "name": "Operate",
+      "order": 3,
+      "description": "Run, monitor, maintain, learn."
+    }
+  ],
+  "releases": [
+    {
+      "releaseId": "issue-for-construction",
+      "name": "Release 1: issue for construction",
+      "order": 1,
+      "fromLoop": "design",
+      "toLoop": "construct",
+      "description": "Model, requirements and product keys cross together, before anything is fabricated or poured."
+    },
+    {
+      "releaseId": "handover",
+      "name": "Release 2: handover",
+      "order": 2,
+      "fromLoop": "construct",
+      "toLoop": "operate",
+      "description": "The asset record crosses as data, before the operator inherits the building."
+    }
+  ],
+  "steps": [
+    {
+      "stepId": "requirement",
+      "number": 1,
+      "name": "Requirement",
+      "loopRef": "design",
+      "crosses": "Owner need stated as checkable rules.",
+      "emits": "Information requirement.",
+      "gateHeldBy": "owner"
+    },
+    {
+      "stepId": "model",
+      "number": 2,
+      "name": "Model",
+      "loopRef": "design",
+      "crosses": "Geometry and attributes keyed to place.",
+      "emits": "Model schema, requirement.",
+      "gateHeldBy": "design-lead"
+    },
+    {
+      "stepId": "test",
+      "number": 3,
+      "name": "Test",
+      "loopRef": "design",
+      "crosses": "Model checked against the requirement.",
+      "emits": "Pass or fail, per rule.",
+      "gateHeldBy": "design-lead"
+    },
+    {
+      "stepId": "coordinate",
+      "number": 4,
+      "name": "Coordinate",
+      "loopRef": "design",
+      "crosses": "Issues exchanged and closed between tools.",
+      "emits": "Issue closed against the record.",
+      "gateHeldBy": "coordinator"
+    },
+    {
+      "stepId": "issue-for-construction",
+      "number": 5,
+      "name": "Issue for construction",
+      "releaseRef": "issue-for-construction",
+      "crosses": "Model, requirements and product keys cross together.",
+      "emits": "Release gate.",
+      "gateHeldBy": "engineer-of-record"
+    },
+    {
+      "stepId": "plan",
+      "number": 6,
+      "name": "Plan",
+      "loopRef": "construct",
+      "crosses": "Work packages keyed to place and product.",
+      "emits": "Package schema.",
+      "gateHeldBy": "project-manager"
+    },
+    {
+      "stepId": "build",
+      "number": 7,
+      "name": "Build",
+      "loopRef": "construct",
+      "crosses": "Installed work recorded against the package.",
+      "emits": "Field capture with evidence.",
+      "gateHeldBy": "superintendent"
+    },
+    {
+      "stepId": "verify",
+      "number": 8,
+      "name": "Verify",
+      "loopRef": "construct",
+      "crosses": "Installed quantity checked before payment.",
+      "emits": "Inspection record.",
+      "gateHeldBy": "inspector"
+    },
+    {
+      "stepId": "capture",
+      "number": 9,
+      "name": "Capture",
+      "loopRef": "construct",
+      "crosses": "Change, RFI and decision bound to place.",
+      "emits": "Decision record with authority.",
+      "gateHeldBy": "project-manager"
+    },
+    {
+      "stepId": "handover",
+      "number": 10,
+      "name": "Handover",
+      "releaseRef": "handover",
+      "crosses": "Asset record crosses as data, not binders.",
+      "emits": "Handover gate.",
+      "gateHeldBy": "owner"
+    },
+    {
+      "stepId": "run-and-monitor",
+      "number": 11,
+      "name": "Run and monitor",
+      "loopRef": "operate",
+      "crosses": "Telemetry keyed to the same places.",
+      "emits": "Operating record.",
+      "gateHeldBy": "operator"
+    },
+    {
+      "stepId": "learn",
+      "number": 12,
+      "name": "Learn",
+      "loopRef": "operate",
+      "crosses": "Operating data fed back to the next requirement.",
+      "emits": "Lessons as checkable rules, each kept as a lesson record.",
+      "gateHeldBy": "owner"
+    }
+  ],
+  "contract": {
+    "input": "Each step takes a keyed input.",
+    "check": "It is checked against a published requirement.",
+    "gate": "It passes a gate held by someone with authority.",
+    "record": "It emits a record with its provenance.",
+    "paid": "The gate pass is the event work is paid on."
+  },
+  "designRules": [
+    {
+      "ruleId": "gate-before-the-irreversible-step",
+      "difference": "A pour has no rollback.",
+      "rule": "The gate goes before the irreversible step, not after it."
+    },
+    {
+      "ruleId": "standardize-the-interface",
+      "difference": "Every project has many owners.",
+      "rule": "Standardize the interface, not the tool. Each firm keeps its own software."
+    },
+    {
+      "ruleId": "feedback-crosses-projects",
+      "difference": "Cycles are long.",
+      "rule": "Feedback crosses projects, not sprints, and the learning unit is the portfolio."
+    },
+    {
+      "ruleId": "every-observation-carries-evidence",
+      "difference": "The site is physically uncertain.",
+      "rule": "Every observation carries its evidence."
+    }
+  ],
+  "metrics": [
+    {
+      "metricId": "handoffs",
+      "name": "Handoffs",
+      "lane": "measure",
+      "definition": "A gate pass whose from and to parties differ, counted per project per day.",
+      "unit": "C62",
+      "translatesFrom": "Deployment frequency",
+      "measuredAt": "At the gate.",
+      "replaces": [
+        "verified-handoffs-a-day"
+      ]
+    },
+    {
+      "metricId": "response",
+      "name": "Response",
+      "lane": "measure",
+      "definition": "From a request’s raisedAt to the at of the gate record that resolves it.",
+      "unit": "HUR",
+      "translatesFrom": "Time to restore",
+      "measuredAt": "At the gate that resolves the request.",
+      "replaces": [
+        "rfi-cycle-time"
+      ]
+    },
+    {
+      "metricId": "change",
+      "name": "Change",
+      "lane": "measure",
+      "definition": "Opens at the record that carries a design decision, stays open through rework, and closes when inspection satisfies it.",
+      "unit": "HUR",
+      "translatesFrom": "Lead time for change",
+      "measuredAt": "At the gate whose inspection closes it.",
+      "replaces": [
+        "design-change-to-verified-install"
+      ]
+    },
+    {
+      "metricId": "rework",
+      "name": "Rework",
+      "lane": "measure",
+      "definition": "One loop from a failed check to the next pass, before the pass or after it by reworkOf.",
+      "unit": "loops",
+      "units": [
+        "loops",
+        "HUR",
+        "currency-amount"
+      ],
+      "translatesFrom": "Change failure rate, counted as loops rather than a rate",
+      "measuredAt": "At the gate.",
+      "replaces": [
+        "rework-per-verified-install"
+      ]
+    },
+    {
+      "metricId": "rate",
+      "name": "Rate",
+      "lane": "rate",
+      "definition": "A rate card in force from a scheduled decision until a later one supersedes it, with no close.",
+      "unit": "currency-amount",
+      "translatesFrom": "None in software delivery: the construction contract’s own lane",
+      "measuredAt": "At the decision that puts the card in force."
+    },
+    {
+      "metricId": "sequence",
+      "name": "Sequence",
+      "lane": "sequence",
+      "definition": "The adopted sequence and the paths still open.",
+      "unit": "C62",
+      "translatesFrom": "None in software delivery: the construction programme’s own lane",
+      "measuredAt": "At each adopted sequence."
+    }
+  ],
+  "crosswalk": [
+    {
+      "rowId": "requirement",
+      "stepRefs": [
+        "requirement"
+      ],
+      "exists": [
+        {
+          "name": "IDS",
+          "body": "buildingSMART International",
+          "version": "1.0",
+          "since": "2024-06",
+          "note": "Machine-checkable information requirements."
+        }
+      ],
+      "asks": "Owner requirements as IDS, with product class and cost on the same key.",
+      "status": "in-production-open",
+      "statusNote": "In production, open.",
+      "goesIn": "The owner’s requirement, written as checkable rules.",
+      "comesOut": "The requirement every model and submittal is tested against."
+    },
+    {
+      "rowId": "model-and-test",
+      "stepRefs": [
+        "model",
+        "test"
+      ],
+      "exists": [
+        {
+          "name": "IFC",
+          "body": "buildingSMART International",
+          "version": "ISO 16739-1",
+          "note": "Open model data."
+        },
+        {
+          "name": "IDS validation",
+          "body": "buildingSMART International"
+        },
+        {
+          "name": "bSDD",
+          "body": "buildingSMART International",
+          "note": "The shared data dictionary."
+        }
+      ],
+      "asks": "Test on every issue, not at milestones.",
+      "status": "in-production-open",
+      "statusNote": "In production, open.",
+      "goesIn": "The design model and the requirement.",
+      "comesOut": "A model that passes the requirement, with the check that shows it."
+    },
+    {
+      "rowId": "coordinate",
+      "stepRefs": [
+        "coordinate"
+      ],
+      "exists": [
+        {
+          "name": "BCF",
+          "body": "buildingSMART International",
+          "since": "2009",
+          "note": "Issue exchange between tools; BCF 4.0 in work."
+        }
+      ],
+      "asks": "Issues closed against the shared record, not inside one tool.",
+      "status": "in-production-open",
+      "statusNote": "In production, open.",
+      "goesIn": "Models from each discipline.",
+      "comesOut": "Issues raised and resolved on the record, each with its answer."
+    },
+    {
+      "rowId": "issue-for-construction",
+      "stepRefs": [
+        "issue-for-construction"
+      ],
+      "exists": [
+        {
+          "name": "ISO 19650",
+          "body": "ISO",
+          "note": "Information delivery milestones."
+        }
+      ],
+      "asks": "A release gate that carries model, requirement and product key together.",
+      "status": "missing",
+      "statusNote": "Missing as a shared gate.",
+      "gapRef": "shared-release-gate",
+      "goesIn": "The model, the requirement and the product keys.",
+      "comesOut": "One released set, crossing to construction together."
+    },
+    {
+      "rowId": "plan-and-build",
+      "stepRefs": [
+        "plan",
+        "build"
+      ],
+      "exists": [
+        {
+          "name": "ETIM",
+          "body": "ETIM International",
+          "since": "2025",
+          "note": "Product classes with geometry, published through bSDD."
+        },
+        {
+          "name": "Advanced work packaging",
+          "body": "Industry practice"
+        }
+      ],
+      "asks": "Specification section joined to product class, openly.",
+      "status": "missing",
+      "statusNote": "Missing: the specification-to-class crosswalk.",
+      "gapRef": "spec-to-product-crosswalk",
+      "goesIn": "The released set and the product records.",
+      "comesOut": "Work packages and parts keyed to their place."
+    },
+    {
+      "rowId": "verify-and-capture",
+      "stepRefs": [
+        "verify",
+        "capture"
+      ],
+      "exists": [
+        {
+          "name": "Field capture with evidence",
+          "body": "Vendor-specific today"
+        },
+        {
+          "name": "Decision records with authority",
+          "body": "Vendor-specific today"
+        }
+      ],
+      "asks": "Verification and decision bound to place, in one record.",
+      "status": "partial-vendor-specific",
+      "statusNote": "Partial, vendor-specific today.",
+      "goesIn": "The installed work and its evidence.",
+      "comesOut": "A pass or a failed check at the gate, with the evidence kept."
+    },
+    {
+      "rowId": "handover",
+      "stepRefs": [
+        "handover"
+      ],
+      "exists": [
+        {
+          "name": "COBie",
+          "body": "National Institute of Building Sciences"
+        },
+        {
+          "name": "IFC as asset information model",
+          "body": "buildingSMART International"
+        }
+      ],
+      "asks": "Handover as data, checked against the requirement from step 1.",
+      "status": "in-production-open",
+      "statusNote": "In production, open; rarely demanded.",
+      "goesIn": "The building record across every release.",
+      "comesOut": "The asset record the operator inherits, as data."
+    },
+    {
+      "rowId": "run-and-learn",
+      "stepRefs": [
+        "run-and-monitor",
+        "learn"
+      ],
+      "exists": [
+        {
+          "name": "Open building-operations semantics",
+          "body": "Several bodies"
+        },
+        {
+          "name": "IoT interoperability work",
+          "body": "buildingSMART International"
+        }
+      ],
+      "asks": "Operating data keyed to the same places and fed back as rules.",
+      "status": "missing",
+      "statusNote": "Missing as a loop.",
+      "gapRef": "operate-to-design-loop",
+      "goesIn": "The building in use and what it measures.",
+      "comesOut": "Lessons kept as rules the next requirement is tested against."
+    },
+    {
+      "rowId": "logistics",
+      "stepRefs": [
+        "plan",
+        "build",
+        "capture"
+      ],
+      "exists": [
+        {
+          "name": "EPCIS 2.0",
+          "body": "GS1",
+          "version": "ISO/IEC 19987:2024",
+          "since": "2022",
+          "note": "Event capture and query for objects moving through a supply chain: what, when, where, why."
+        },
+        {
+          "name": "CBV 2.0",
+          "body": "GS1",
+          "version": "ISO/IEC 19988:2024",
+          "note": "The business steps, dispositions and location vocabulary those events use."
+        },
+        {
+          "name": "GS1 identification keys",
+          "body": "GS1",
+          "note": "SSCC, SGTIN, GRAI and GIAI name the logistic units, parts and assets the events are about."
+        }
+      ],
+      "asks": "Every movement of material, equipment and labour on the site as an event on one spine, bound to the place and the takt it serves, so delivery reliability, dwell, progress and pay are projections of the same record.",
+      "status": "partial-vendor-specific",
+      "statusNote": "Partial: the event standard is open and in production in supply chains; its use on the jobsite, bound to place and takt, is vendor-specific today.",
+      "goesIn": "Material, equipment and labour movements.",
+      "comesOut": "Events recorded against the place and the product key."
+    }
+  ],
+  "gaps": [
+    {
+      "gapId": "shared-release-gate",
+      "name": "A shared release gate",
+      "stepRefs": [
+        "issue-for-construction"
+      ],
+      "description": "A release gate that carries model, requirement and product key together across the firms it joins."
+    },
+    {
+      "gapId": "spec-to-product-crosswalk",
+      "name": "The specification-to-product crosswalk",
+      "stepRefs": [
+        "plan",
+        "build"
+      ],
+      "description": "A published join from a specification section to the product classes that satisfy it."
+    },
+    {
+      "gapId": "operate-to-design-loop",
+      "name": "The operate-to-design loop",
+      "stepRefs": [
+        "run-and-monitor",
+        "learn"
+      ],
+      "description": "Operating data keyed to the same places and fed back to the next requirement as checkable rules."
+    }
+  ],
+  "roles": [
+    {
+      "roleId": "owners",
+      "name": "Owners",
+      "today": "Bear most of the loss and receive the record last.",
+      "withSharedRecord": "Requirements written once as checkable rules at the start of design. Every model, submittal and handover is tested against them, and the owner holds one record across every release, so nothing is re-keyed at handover.",
+      "proof": "Requirements met at handover without manual re-entry, and change orders traced back to the requirement they changed.",
+      "stepRefs": [
+        "requirement",
+        "handover"
+      ],
+      "ifcRole": "OWNER"
+    },
+    {
+      "roleId": "general-contractors",
+      "name": "General contractors",
+      "today": "Live at the handoff where everything upstream lands at once.",
+      "withSharedRecord": "RFIs answered from the record before they are written, and design changes delivered to the field as verified handoffs, with the decision and its authority attached.",
+      "proof": "Response in hours, not days, and fewer requests per million dollars of work.",
+      "stepRefs": [
+        "capture",
+        "build"
+      ],
+      "ifcRole": "CONTRACTOR"
+    },
+    {
+      "roleId": "architects",
+      "name": "Architects",
+      "today": "Write the specification that every product decision depends on.",
+      "withSharedRecord": "Each specification section linked to the open product classes that satisfy it, so a submitted product is checked against the specification automatically.",
+      "proof": "First-pass submittal approval rates, and fewer substitution RFIs.",
+      "stepRefs": [
+        "plan"
+      ],
+      "ifcRole": "ARCHITECT"
+    },
+    {
+      "roleId": "engineers",
+      "name": "Engineers",
+      "today": "Carry the coordination load inside the model.",
+      "withSharedRecord": "Every model issue checked against the information requirements, and every coordination issue closed against the shared record rather than inside one tool.",
+      "proof": "Clashes and missing information caught at issue, not discovered on site.",
+      "stepRefs": [
+        "test",
+        "coordinate"
+      ],
+      "ifcRole": "ENGINEER"
+    },
+    {
+      "roleId": "specialty-contractors-and-fabricators",
+      "name": "Specialty contractors and fabricators",
+      "today": "Turn the design into physical parts, and are the first to pay when the data is wrong.",
+      "withSharedRecord": "Product data that arrives already classified, and shop drawings, model and product class kept in one record from order to installation.",
+      "proof": "Fewer wrong-product orders, and less re-fabrication from late changes.",
+      "stepRefs": [
+        "plan",
+        "build"
+      ],
+      "ifcRole": "SUBCONTRACTOR"
+    },
+    {
+      "roleId": "operators",
+      "name": "Operators",
+      "today": "Inherit the building and, today, a binder.",
+      "withSharedRecord": "The asset record delivered as live data at handover, and operating data fed back to the next design.",
+      "proof": "Time to a usable asset record after handover, and how often design decisions on the next project cite operating data from the last.",
+      "stepRefs": [
+        "handover",
+        "run-and-monitor",
+        "learn"
+      ],
+      "ifcRole": "BUILDINGOPERATOR"
+    },
+    {
+      "roleId": "trades-and-crews",
+      "name": "Trades and crews",
+      "ifcRole": "USERDEFINED",
+      "ifcUserDefinedRole": "Trades and crews",
+      "today": "Build from what reaches them, and wait when a question goes back up the chain.",
+      "withSharedRecord": "Work from the current model at the place it concerns, and record each check and question against that place, so the answer comes back to the same record.",
+      "proof": "Questions answered in hours at the gate, and rework counted in loops rather than found at handover.",
+      "stepRefs": [
+        "build",
+        "verify",
+        "capture"
+      ]
+    },
+    {
+      "roleId": "manufacturers",
+      "name": "Manufacturers",
+      "ifcRole": "MANUFACTURER",
+      "today": "Make to a submittal that may already be out of date by the time the part ships.",
+      "withSharedRecord": "Make each part from the released model, keyed to its product record and its place, so a design change reaches the line as a change, not a new drawing.",
+      "proof": "Parts installed without field changes, each traced from its product record to its place.",
+      "stepRefs": [
+        "plan",
+        "build"
+      ]
+    },
+    {
+      "roleId": "suppliers-and-distributors",
+      "name": "Suppliers and distributors",
+      "ifcRole": "SUPPLIER",
+      "today": "Ship against orders re-keyed from schedules and specifications.",
+      "withSharedRecord": "Ship against the product keys on the record, and record each delivery as an event against the place it goes.",
+      "proof": "Deliveries matched to the record on arrival, with no re-keying.",
+      "stepRefs": [
+        "plan",
+        "build",
+        "capture"
+      ]
+    },
+    {
+      "roleId": "funders-and-insurers",
+      "name": "Funders and insurers",
+      "ifcRole": "USERDEFINED",
+      "ifcUserDefinedRole": "Funders and insurers",
+      "today": "Price risk from reports assembled after the fact.",
+      "withSharedRecord": "Read the gate records as the work happens: what passed, what was reworked, and what is held back against the result.",
+      "proof": "Draws released on verified gate passes, and cover priced on the record rather than on reports.",
+      "stepRefs": [
+        "issue-for-construction",
+        "handover",
+        "run-and-monitor"
+      ]
+    }
+  ],
+  "translation": [
+    {
+      "softwarePractice": "Version control",
+      "equivalent": "One record, versioned per object."
+    },
+    {
+      "softwarePractice": "Tests on every change",
+      "equivalent": "Information requirements checked on every model issue."
+    },
+    {
+      "softwarePractice": "Code review",
+      "equivalent": "Issues exchanged between tools, then approval with authority."
+    },
+    {
+      "softwarePractice": "Release",
+      "equivalent": "Issue for construction; handover."
+    },
+    {
+      "softwarePractice": "Monitoring",
+      "equivalent": "Field capture and building telemetry."
+    },
+    {
+      "softwarePractice": "Postmortem",
+      "equivalent": "RFIs, rework and lessons fed back to design."
+    }
+  ],
+  "sources": [
+    {
+      "sourceId": "ids-1-0",
+      "title": "Information Delivery Specification (IDS) v1.0 is approved as a final standard",
+      "publisher": "buildingSMART International",
+      "year": 2024
+    },
+    {
+      "sourceId": "ifc-iso-16739-1",
+      "title": "Industry Foundation Classes (IFC), published as ISO 16739-1",
+      "publisher": "buildingSMART International"
+    },
+    {
+      "sourceId": "bcf",
+      "title": "BIM Collaboration Format (BCF), technical standard; development began in 2009",
+      "publisher": "buildingSMART International"
+    },
+    {
+      "sourceId": "etim-bsdd",
+      "title": "ETIM 10.0 now available in the buildingSMART Data Dictionary",
+      "publisher": "ETIM International",
+      "year": 2025
+    },
+    {
+      "sourceId": "iso-19650",
+      "title": "ISO 19650-1 and 19650-2:2018, organization and digitization of information about buildings and civil engineering works",
+      "publisher": "ISO",
+      "year": 2018
+    },
+    {
+      "sourceId": "dora-2019",
+      "title": "Accelerate State of DevOps Report",
+      "publisher": "DORA",
+      "year": 2019
+    }
+  ]
+}

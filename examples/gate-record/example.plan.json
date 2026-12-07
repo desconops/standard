@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schemas.desconops.org/standard/gate-record.schema.json",
+  "$id": "https://example.org/project-0001/gate/verify-0210",
+  "editionRef": "https://schemas.desconops.org/editions/1.1/production-system.json",
+  "stepRef": "verify",
+  "crosses": [
+    {
+      "ref": "https://example.org/project-0001/model/mep-l2-rev-c.ifc",
+      "digest": "dba679b8edb6d33efc00faa5842db9015f495d651037d79e3a18245dd554993b"
+    }
+  ],
+  "requirement": {
+    "ref": "https://example.org/project-0001/requirement/owner-eir.ids",
+    "digest": "7db68ff0f8e36921fb741ec375dddc3540d26b6fe73d21b7f845c6193cffae81",
+    "standard": {
+      "name": "IDS",
+      "body": "buildingSMART International",
+      "version": "1.0"
+    }
+  },
+  "checks": [
+    {
+      "rule": "every hanger is installed at the spacing the requirement states",
+      "result": "pass",
+      "evidence": [
+        "https://example.org/project-0001/model/mep-l2-rev-c.ifc"
+      ]
+    }
+  ],
+  "result": "pass",
+  "heldBy": {
+    "role": "inspector",
+    "party": "https://example.org/party/inspector",
+    "decidedBy": "holder"
+  },
+  "from": "https://example.org/party/mechanical-trade",
+  "to": "https://example.org/party/general-contractor",
+  "at": "2027-04-12T15:20:00-05:00",
+  "planRef": {
+    "ref": "https://example.org/project-0001/plan/l2-sequence-v3.json",
+    "digest": "5e0b2c4d6f8a1c3e5b7d9f0a2c4e6b8d0f1a3c5e7b9d1f3a5c7e9b0d2f4a6c8e"
+  }
+}

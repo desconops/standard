@@ -1,0 +1,113 @@
+{
+  "description": "Each seeded invalid instance, the schema it must fail, and the keyword it must fail on.",
+  "invalid": [
+    {
+      "instance": "tests/invalid/gate-record.requests-not-uri.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "format",
+      "why": "a request is named by its identifier"
+    },
+    {
+      "instance": "tests/invalid/gate-record.resolves-not-array.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "type",
+      "why": "resolves lists requests"
+    },
+    {
+      "instance": "tests/invalid/gate-record.plan-without-digest.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "required",
+      "why": "a plan is keyed by its bytes"
+    },
+    {
+      "instance": "tests/invalid/gate-record.cause-without-rework.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "dependencies",
+      "why": "a cause is given only for rework of an earlier pass"
+    },
+    {
+      "instance": "tests/invalid/gate-record.decided-by-unknown.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "enum",
+      "why": "the gate is decided by its holder or by rule"
+    },
+    {
+      "instance": "tests/invalid/gate-record.decided-by-missing.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "required",
+      "why": "who decided the gate is stated"
+    },
+    {
+      "instance": "tests/invalid/gate-record.supersedes-not-uri.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "format",
+      "why": "a superseded record is named by its identifier"
+    },
+    {
+      "instance": "tests/invalid/gate-record.previous-not-string.json",
+      "schema": "standard/gate-record.schema.json",
+      "keyword": "type",
+      "why": "the previous record is named by its identifier"
+    },
+    {
+      "instance": "tests/invalid/request.raised-by-missing.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "required",
+      "why": "a request names who raised it"
+    },
+    {
+      "instance": "tests/invalid/request.raised-to-not-uri.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "format",
+      "why": "a request names who it is raised to by identifier"
+    },
+    {
+      "instance": "tests/invalid/request.raised-at-without-offset.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "format",
+      "why": "an instant carries its offset"
+    },
+    {
+      "instance": "tests/invalid/request.asks-empty.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "minLength",
+      "why": "a request says what it asks"
+    },
+    {
+      "instance": "tests/invalid/request.about-digest-not-sha256.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "pattern",
+      "why": "what a request is about is keyed by its SHA-256"
+    },
+    {
+      "instance": "tests/invalid/request.kind-unknown.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "enum",
+      "why": "a request is for information or for a proposal"
+    },
+    {
+      "instance": "tests/invalid/request.kind-missing.json",
+      "schema": "standard/request.schema.json",
+      "keyword": "required",
+      "why": "a request states its kind"
+    },
+    {
+      "instance": "tests/invalid/lesson.rule-missing.json",
+      "schema": "standard/lesson.schema.json",
+      "keyword": "required",
+      "why": "a lesson states the rule the next requirement is tested against"
+    },
+    {
+      "instance": "tests/invalid/lesson.learned-from-empty.json",
+      "schema": "standard/lesson.schema.json",
+      "keyword": "minItems",
+      "why": "a lesson names the evidence it was learned from"
+    },
+    {
+      "instance": "tests/invalid/lesson.learned-at-without-offset.json",
+      "schema": "standard/lesson.schema.json",
+      "keyword": "format",
+      "why": "an instant carries its offset"
+    }
+  ]
+}
